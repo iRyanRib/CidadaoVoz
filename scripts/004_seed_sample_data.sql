@@ -1,0 +1,7 @@
+-- Inserir dados de exemplo para demonstração
+INSERT INTO public.reclamacoes (nome_usuario, reclamacao, categoria, resumo, upvotes, file_url) VALUES
+('João Silva', 'A rua da minha casa está com vários buracos há meses. Já choveu várias vezes e os buracos só aumentam. Carros estão sendo danificados e é perigoso para pedestres, especialmente à noite.', 'Infraestrutura Viária', 'Buracos na rua causando danos a veículos e riscos aos pedestres', 45, NULL),
+('Maria Santos', 'O posto de saúde do bairro está sempre lotado e com poucos médicos. As consultas demoram horas para serem atendidas e muitas vezes faltam medicamentos básicos.', 'Saúde Pública', 'Falta de médicos e medicamentos no posto de saúde local', 32, NULL),
+('Pedro Costa', 'A iluminação pública da Avenida Central está com várias lâmpadas queimadas há semanas. Isso está causando insegurança para quem passa pela região à noite.', 'Iluminação Pública', 'Lâmpadas queimadas na Avenida Central causando insegurança', 28, NULL),
+('Ana Oliveira', 'O parque municipal está abandonado, com equipamentos quebrados e muito lixo espalhado. As crianças não têm onde brincar com segurança no bairro.', 'Áreas de Lazer', 'Parque municipal abandonado com equipamentos danificados', 19, NULL),
+('Carlos Ferreira', 'A coleta de lixo no nosso bairro está irregular. Às vezes passa, às vezes não. O lixo fica acumulado na rua atraindo ratos e causando mau cheiro.', 'Limpeza Urbana', 'Coleta de lixo irregular causando acúmulo nas ruas', 41, NULL);

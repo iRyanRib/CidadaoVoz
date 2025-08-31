@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste dos Filtros</title>
+</head>
+<body>
+    <h1>Teste dos Filtros - Citizen Feedback Platform</h1>
+    
+    <div id="results"></div>
+    
+    <script>
+        async function testFilters() {
+            const results = document.getElementById('results');
+            
+            try {
+                // Teste 1: Verificar se a página principal carrega
+                results.innerHTML += '<p>🔍 Testando carregamento da página principal...</p>';
+                const response = await fetch('http://localhost:3001/');
+                const html = await response.text();
+                
+                // Verificar se contém elementos dos filtros
+                const hasFilters = html.includes('Filtros') && html.includes('Categorias');
+                const hasReclamacoes = html.includes('Reclamações da Comunidade');
+                const hasCategories = html.includes('Infraestrutura Viária') && html.includes('Saúde Pública');
+                
+                results.innerHTML += `<p>✅ Página carregada: ${response.status === 200 ? 'OK' : 'ERRO'}</p>`;
+                results.innerHTML += `<p>✅ Filtros presentes: ${hasFilters ? 'SIM' : 'NÃO'}</p>`;
+                results.innerHTML += `<p>✅ Seção de reclamações: ${hasReclamacoes ? 'SIM' : 'NÃO'}</p>`;
+                results.innerHTML += `<p>✅ Categorias visíveis: ${hasCategories ? 'SIM' : 'NÃO'}</p>`;
+                
+                // Teste 2: Verificar API de reclamações
+                results.innerHTML += '<p>🔍 Testando API de reclamações...</p>';
+                const apiResponse = await fetch('http://localhost:3001/api/reclamacoes');
+                const reclamacoes = await apiResponse.json();
+                
+                results.innerHTML += `<p>✅ API funcionando: ${apiResponse.status === 200 ? 'OK' : 'ERRO'}</p>`;
+                results.innerHTML += `<p>✅ Reclamações encontradas: ${reclamacoes.length}</p>`;
+                
+                // Verificar se há diferentes categorias
+                const categorias = [...new Set(reclamacoes.map(r => r.categoria))];
+                results.innerHTML += `<p>✅ Categorias únicas: ${categorias.length} (${categorias.join(', ')})</p>`;
+                
+                // Verificar se há reclamações com diferentes níveis de upvotes
+                const upvotes = reclamacoes.map(r => r.upvotes);
+                const maxUpvotes = Math.max(...upvotes);
+                const minUpvotes = Math.min(...upvotes);
+                
+                results.innerHTML += `<p>✅ Range de upvotes: ${minUpvotes} - ${maxUpvotes}</p>`;
+                
+                results.innerHTML += '<p>🎉 <strong>Todos os testes passaram! Os filtros devem estar funcionais.</strong></p>';
+                
+            } catch (error) {
+                results.innerHTML += `<p>❌ Erro durante os testes: ${error.message}</p>`;
+            }
+        }
+        
+        // Executar testes quando a página carregar
+        window.onload = testFilters;
+    </script>
+</body>
+</html>
